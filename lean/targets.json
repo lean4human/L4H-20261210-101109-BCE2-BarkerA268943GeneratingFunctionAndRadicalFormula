@@ -24,6 +24,30 @@
           "value": "两条恒等式精确计数连续重复标签按循环顺序递进的词。普通生成函数编码所有正长度的计数，根式公式则直接给出每个长度的计数值。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty and singleton event lists satisfy the chain. The zip stops at the final adjacent pair. Degree zero of the generating series is fixed to zero and the source count starts at length one.",
+        "correspondence": {
+          "conclusion": "The prescribed series exists and equals the stated rational expression. At every positive index the literal word count equals the radical expression in the reals.",
+          "correspondence": "The literal count, index offset, numerator and denominator factors, and the two radical conjugates agree between the frozen manuscript, the decoded bilingual fields and the Lean target.",
+          "definitions": "The ordered words are functions Fin n → Fin 8. The list zip, equality filter and label map extract each adjacent equality event. A chain in the modulo-eight successor relation specifies the counted subtype.",
+          "hypotheses": "The source length is positive, the alphabet consists of the eight values from zero through seven, and the generating series uses rational coefficients with a prescribed zero constant coefficient.",
+          "reviewer": "site-review-wb-s5m_d1cPH1sQz20H-Ukte7hs6Ng-FbuRrZVPok8U",
+          "scope": "Both of Barker's conjectures are covered for alphabet 0 through 7. The empirical recurrence is a consequence of the generating function in degrees at least four. A268944 is the separately referenced general-alphabet table.",
+          "source_statement": "OEIS A268943 revision 8, NAME, OFFSET (1,1) and FORMULA. The Barker block has the G.f. expression at archived HTML line 236 and the radical expression at line 238."
+        },
+        "dependencies": "The target imports Mathlib, using finite word lists, subtype cardinality, rational formal power series and real square roots. The fixed TrureTuring result is the proof citation for the entire target.",
+        "domains": "Use finite functions with values in Fin 8, a natural-valued count, rational formal power series for the generating expression, and real numbers for the radical identity.",
+        "evidence": {
+          "audit_sha256": "6a6f6bfc4ee893126aab19378bd9440b5baa2275382865d36f7a9ee8119215d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9111df42af90abfd5f98fb016723fb053732f6996b739bac519de42c8d2edecf"
+        },
+        "nonvacuity": "All eight single-letter words are included. A coefficientwise construction provides the series asserted by the first conjunct and used by the second.",
+        "preparer": "site-publication-78e8eeada9c1f1795cee4e57d842a580580dc961",
+        "reviewer": "site-review-wb-s5m_d1cPH1sQz20H-Ukte7hs6Ng-FbuRrZVPok8U",
+        "source_sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838",
+        "target_digest": "2c36293f462dd9434cd994cf631150f8dabe1338e0c4f312805d685f8d887437"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "78e8eeada9c1f1795cee4e57d842a580580dc961",
         "sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c36293f462dd9434cd994cf631150f8dabe1338e0c4f312805d685f8d887437"
     }
   }

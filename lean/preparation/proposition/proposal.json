@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, take words $w=(w_1,\\ldots,w_n)$ over $\\{0,1,\\ldots,7\\}$. In increasing order of $i$, record one label $w_i$ for every $1\\le i<n$ with $w_i=w_{i+1}$.",
+      "id": "adjacent-events",
+      "lean_fragment": "def BarkerA268943.eventLabels (w : List (Fin 8)) : List (Fin 8) :=\n  ((w.zip w.tail).filter (fun p => p.1 = p.2)).map Prod.snd\n\ndef BarkerA268943.Admissible {n : ℕ} (w : Fin n → Fin 8) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)$ for the number of words in which each label after the first is the previous label plus one modulo $8$.",
+      "id": "successor-and-count",
+      "lean_fragment": "def BarkerA268943.Admissible {n : ℕ} (w : Fin n → Fin 8) : Prop :=\n  (BarkerA268943.eventLabels (List.ofFn w)).IsChain (fun a b => b.val = (a.val + 1) % 8)\n\nnoncomputable def BarkerA268943.count (n : ℕ) : ℕ :=\n  Nat.card {w : Fin n → Fin 8 // BarkerA268943.Admissible w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Overlapping adjacent pairs are recorded separately. An empty or single-label list satisfies the rule. The positions form a line, so the last position and the first do not form an extra pair. Distinct words are counted separately, with no identification under rotations or relabelings.",
+      "id": "word-and-event-boundaries",
+      "lean_fragment": "def BarkerA268943.eventLabels (w : List (Fin 8)) : List (Fin 8) :=\n  ((w.zip w.tail).filter (fun p => p.1 = p.2)).map Prod.snd\n\ndef BarkerA268943.Admissible {n : ℕ} (w : Fin n → Fin 8) : Prop :=\n  (BarkerA268943.eventLabels (List.ofFn w)).IsChain (fun a b => b.val = (a.val + 1) % 8)\n\nnoncomputable def BarkerA268943.count (n : ℕ) : ℕ :=\n  Nat.card {w : Fin n → Fin 8 // BarkerA268943.Admissible w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the formal power series ring $\\mathbb{Q}[[X]]$ with the degree-zero coefficient of $F$ set to $0$.",
+      "id": "source-series",
+      "lean_fragment": "def BarkerA268943.IsSourceSeries (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 0 ∧\n    ∀ (n : ℕ), 1 ≤ n → PowerSeries.coeff n F = (BarkerA268943.count n : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  (∃ (F : PowerSeries ℚ), BarkerA268943.IsSourceSeries F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The ordinary generating series satisfies\n   $$\n   F(X)=\\sum_{n\\ge 1}a(n)X^n=\\frac{8X(1-5X-7X^2)}{(1-7X)(1-6X-8X^2)}.\n   $$",
+      "id": "generating-function",
+      "lean_fragment": "  (∀ (F : PowerSeries ℚ), BarkerA268943.IsSourceSeries F →\n    F = 8 * PowerSeries.X * (1 - 5 * PowerSeries.X - 7 * PowerSeries.X ^ 2) *\n      ((1 - 7 * PowerSeries.X) *\n        (1 - 6 * PowerSeries.X - 8 * PowerSeries.X ^ 2))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $n\\ge 1$,\n   $$\n   a(n)=\\frac{-272\\cdot 7^n+(153-37\\sqrt{17})(3-\\sqrt{17})^n+(3+\\sqrt{17})^n(153+37\\sqrt{17})}{34}.\n   $$",
+      "id": "radical-formula",
+      "lean_fragment": "  (∀ (n : ℕ), 1 ≤ n →\n    (BarkerA268943.count n : ℝ) =\n      (-272 * (7 : ℝ) ^ n +\n        (153 - 37 * Real.sqrt 17) * (3 - Real.sqrt 17) ^ n +\n        (3 + Real.sqrt 17) ^ n * (153 + 37 * Real.sqrt 17)) / 34)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78e8eeada9c1f1795cee4e57d842a580580dc961",
+  "reading": {
+    "en": {
+      "contribution": "The target counts literal finite words and formalizes both expressions, including the existence and coefficient specification of the rational formal generating series and the real closed form for each positive index.",
+      "credit": "R. H. Hardin authored OEIS A268943. Colin Barker proposed both formulas on 17 January 2019. The fixed TrureTuring theorem BarkerCyclicRepetitionCounting.result proves the complete conjunction.",
+      "motivation": "The count describes octary words whose ordered equality events advance by one modulo eight. An explicit series and a radical formula make the count accessible at every positive length.",
+      "statement": "For each integer $n\\ge 1$, take words $w=(w_1,\\ldots,w_n)$ over $\\{0,1,\\ldots,7\\}$. In increasing order of $i$, record one label $w_i$ for every $1\\le i<n$ with $w_i=w_{i+1}$. Write $a(n)$ for the number of words in which each label after the first is the previous label plus one modulo $8$.\n\nBarker conjectured the following two identities.\n\n1. The ordinary generating series satisfies\n   $$\n   F(X)=\\sum_{n\\ge 1}a(n)X^n=\\frac{8X(1-5X-7X^2)}{(1-7X)(1-6X-8X^2)}.\n   $$\n2. For every $n\\ge 1$,\n   $$\n   a(n)=\\frac{-272\\cdot 7^n+(153-37\\sqrt{17})(3-\\sqrt{17})^n+(3+\\sqrt{17})^n(153+37\\sqrt{17})}{34}.\n   $$",
+      "title": "Barker’s generating-function and radical-formula conjectures for OEIS A268943"
+    },
+    "zh": {
+      "contribution": "目标直接计算符合条件的有限词，刻画有理形式生成级数的全部系数并要求其存在，同时陈述任意正整数指标的实数根式等式。",
+      "credit": "R. H. Hardin 编写 OEIS A268943 条目。Colin Barker 于 2019 年 1 月 17 日提出两条公式猜想。TrureTuring 的固定声明 BarkerCyclicRepetitionCounting.result 证明了完整合取命题。",
+      "motivation": "计数对象是八字母表上的词，其相邻相等事件的标签依次按模八加一。生成函数和根式分别给出全体正长度的计数编码和逐项求值公式。",
+      "statement": "对每个整数 $n\\ge 1$，考虑字母表 $\\{0,1,\\ldots,7\\}$ 上的词 $w=(w_1,\\ldots,w_n)$。对每个满足 $1\\le i<n$ 且 $w_i=w_{i+1}$ 的位置，按 $i$ 递增的顺序记录一个标签 $w_i$。若标签序列中从第二项起每一项都等于前一项加 $1$ 再模 $8$，则称该词满足条件。记满足条件的词数为 $a(n)$。\n\nBarker 提出了以下两条恒等式猜想。\n\n1. 普通生成级数满足\n   $$\n   F(X)=\\sum_{n\\ge 1}a(n)X^n=\\frac{8X(1-5X-7X^2)}{(1-7X)(1-6X-8X^2)}.\n   $$\n2. 对每个 $n\\ge 1$，\n   $$\n   a(n)=\\frac{-272\\cdot 7^n+(153-37\\sqrt{17})(3-\\sqrt{17})^n+(3+\\sqrt{17})^n(153+37\\sqrt{17})}{34}.\n   $$",
+      "title": "Barker 关于 OEIS A268943 的生成函数与根式公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101109-BCE2-BarkerA268943GeneratingFunctionAndRadicalFormula",
+  "review_scope": {
+    "boundary_cases": "Empty and singleton event lists satisfy the chain. The zip stops at the final adjacent pair. Degree zero of the generating series is fixed to zero and the source count starts at length one.",
+    "correspondence": {
+      "conclusion": "The prescribed series exists and equals the stated rational expression. At every positive index the literal word count equals the radical expression in the reals.",
+      "correspondence": "The literal count, index offset, numerator and denominator factors, and the two radical conjugates agree between the frozen manuscript, the decoded bilingual fields and the Lean target.",
+      "definitions": "The ordered words are functions Fin n → Fin 8. The list zip, equality filter and label map extract each adjacent equality event. A chain in the modulo-eight successor relation specifies the counted subtype.",
+      "hypotheses": "The source length is positive, the alphabet consists of the eight values from zero through seven, and the generating series uses rational coefficients with a prescribed zero constant coefficient.",
+      "reviewer": "site-review-wb-s5m_d1cPH1sQz20H-Ukte7hs6Ng-FbuRrZVPok8U",
+      "scope": "Both of Barker's conjectures are covered for alphabet 0 through 7. The empirical recurrence is a consequence of the generating function in degrees at least four. A268944 is the separately referenced general-alphabet table.",
+      "source_statement": "OEIS A268943 revision 8, NAME, OFFSET (1,1) and FORMULA. The Barker block has the G.f. expression at archived HTML line 236 and the radical expression at line 238."
+    },
+    "dependencies": "The target imports Mathlib, using finite word lists, subtype cardinality, rational formal power series and real square roots. The fixed TrureTuring result is the proof citation for the entire target.",
+    "domains": "Use finite functions with values in Fin 8, a natural-valued count, rational formal power series for the generating expression, and real numbers for the radical identity.",
+    "nonvacuity": "All eight single-letter words are included. A coefficientwise construction provides the series asserted by the first conjunct and used by the second.",
+    "preparer": "site-publication-78e8eeada9c1f1795cee4e57d842a580580dc961",
+    "reviewer": "site-review-wb-s5m_d1cPH1sQz20H-Ukte7hs6Ng-FbuRrZVPok8U",
+    "source_sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838",
+    "target_digest": "2c36293f462dd9434cd994cf631150f8dabe1338e0c4f312805d685f8d887437"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A268943, revision 8, FORMULA, the two lines headed “Conjectures from Colin Barker, Jan 17 2019”: “G.f.” and the formula for a(n) with sqrt(17). The word count and starting index are given by NAME and OFFSET (1,1).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the sequence entry. Colin Barker supplied the two conjectured formulas on 17 January 2019. The TrureTuring contributors proved both formulas for the literal word count in D5.S1.Words.Patterns.BarkerCyclicRepetitionCounting.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "78e8eeada9c1f1795cee4e57d842a580580dc961",
+    "sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838"
+  },
+  "source_digest": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838",
+  "sources": {
+    "README.md": {
+      "sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef BarkerA268943.eventLabels (w : List (Fin 8)) : List (Fin 8) :=\n  ((w.zip w.tail).filter (fun p => p.1 = p.2)).map Prod.snd\n\ndef BarkerA268943.Admissible {n : ℕ} (w : Fin n → Fin 8) : Prop :=\n  (BarkerA268943.eventLabels (List.ofFn w)).IsChain (fun a b => b.val = (a.val + 1) % 8)\n\nnoncomputable def BarkerA268943.count (n : ℕ) : ℕ :=\n  Nat.card {w : Fin n → Fin 8 // BarkerA268943.Admissible w}\n\ndef BarkerA268943.IsSourceSeries (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.coeff 0 F = 0 ∧\n    ∀ (n : ℕ), 1 ≤ n → PowerSeries.coeff n F = (BarkerA268943.count n : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  (∃ (F : PowerSeries ℚ), BarkerA268943.IsSourceSeries F) ∧\n  (∀ (F : PowerSeries ℚ), BarkerA268943.IsSourceSeries F →\n    F = 8 * PowerSeries.X * (1 - 5 * PowerSeries.X - 7 * PowerSeries.X ^ 2) *\n      ((1 - 7 * PowerSeries.X) *\n        (1 - 6 * PowerSeries.X - 8 * PowerSeries.X ^ 2))⁻¹) ∧\n  (∀ (n : ℕ), 1 ≤ n →\n    (BarkerA268943.count n : ℝ) =\n      (-272 * (7 : ℝ) ^ n +\n        (153 - 37 * Real.sqrt 17) * (3 - Real.sqrt 17) ^ n +\n        (3 + Real.sqrt 17) ^ n * (153 + 37 * Real.sqrt 17)) / 34)\n",
+    "state": "preparing",
+    "target_digest": "2c36293f462dd9434cd994cf631150f8dabe1338e0c4f312805d685f8d887437"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zip has no pair past the final position and retains each qualifying index of an overlapping run. A one-letter word has no pair.",
+      "clause": "adjacent-events",
+      "conclusion": "Filtering the ordered zip and mapping to the common letter produces precisely the sequence of equality-event labels specified in the text.",
+      "definitions": "The literal alphabet is Fin 8 and List.ofFn lists the Fin n coordinates in order. Zipping the list with its tail gives successive positions.",
+      "dependencies": "List.ofFn supplies the finite word order, and zip, tail, filter and map give the event list used by the Admissible definition.",
+      "hypotheses": "The extraction records a label exactly when the two letters are equal. Both members then have the same label, so Prod.snd gives the requested value.",
+      "nonvacuity": "Length-one words exist for every choice of the first letter, and their event lists are empty. Words with equal adjacent letters also occur at length two.",
+      "quantifiers": "For every positive integer length and every word on the eight displayed letters, the extraction checks each adjacent position in increasing positional order.",
+      "scope_and_credit": "The word and alphabet convention comes from the NAME of Hardin's OEIS entry. The extraction gives the positions at which its repetition rule is applied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transition from 7 to 0 satisfies the relation. A triple of equal letters yields two equal event labels and fails the rule.",
+      "clause": "successor-and-count",
+      "conclusion": "A word contributes once to the count precisely when it satisfies the successor rule, yielding the same a(n) used by both displayed formulas.",
+      "definitions": "Admissible is List.IsChain on the extracted labels with successor evaluated by natural remainder modulo eight. The count is Nat.card on the subtype.",
+      "dependencies": "The relation acts on eventLabels from the preceding definition. Finite function types and the admissible subtype supply the literal cardinality.",
+      "hypotheses": "The word has letters in Fin 8, and the next label is constrained only when two consecutive labels in the event list exist.",
+      "nonvacuity": "All words with no equality events satisfy the chain condition. At length one all eight words contribute, matching the first source term.",
+      "quantifiers": "The count covers every word of each positive length, and the chain relation checks every consecutive pair of extracted labels within each word.",
+      "scope_and_credit": "Hardin's NAME supplies the counting object. Barker's two FORMULA lines use its counts, and the frozen definition preserves that common object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty event list and singleton event lists are admissible. At the internal length zero there is one empty word, while the source offset is one.",
+      "clause": "word-and-event-boundaries",
+      "conclusion": "The definitions count literal words with the stated overlap and chain conventions, and enforce only the linear positional adjacencies.",
+      "definitions": "The zip with the tail records overlapping pairs separately, List.IsChain admits lists of length at most one, and Nat.card counts individual functions.",
+      "dependencies": "The List.zip endpoint behavior enforces linear adjacency, and identity in the subtype of functions determines when two words are the same object.",
+      "hypotheses": "The word order is fixed by its Fin n coordinates. Labels are the specific values in Fin 8, which determine the successor relation.",
+      "nonvacuity": "Words such as a one-letter word or a two-letter word with equal letters witness the empty-label and singleton-label cases respectively.",
+      "quantifiers": "For every word the event list uses only successive positions in the linear list. Every distinct admissible function is a separate candidate for the count.",
+      "scope_and_credit": "These conventions make Hardin's ordered arrays explicit and preserve the scope of both formulas at the fixed alphabet size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient in degree zero is zero because the generating sum starts at one, even though the internal count includes the empty word.",
+      "clause": "source-series",
+      "conclusion": "The first target conjunct asserts existence of a series satisfying the coefficient specification. Coefficientwise extensionality makes it unique.",
+      "definitions": "IsSourceSeries fixes coefficient zero to zero and every coefficient with index at least one to the rational cast of the literal count.",
+      "dependencies": "This obligation depends on the literal count and the rational PowerSeries coefficient operations. It supplies a witness for the generating-function clause.",
+      "hypotheses": "The coefficient convention uses the source's OFFSET (1,1) and the same count as the radical clause. The series is taken in PowerSeries ℚ.",
+      "nonvacuity": "PowerSeries.mk with value zero at degree zero and the prescribed count thereafter supplies a series meeting the coefficient specification.",
+      "quantifiers": "There exists a rational formal series with the displayed coefficients, and its specification covers every positive natural degree as well as degree zero.",
+      "scope_and_credit": "The normalization comes from the OEIS index offset and the left side of the generating series, which formalize the starting degree of Barker's G.f.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator has a factor X and the denominator is a unit at degree zero, so the formula is consistent with the required zero constant term.",
+      "clause": "generating-function",
+      "conclusion": "The equality has the counting series on the left and precisely the rational expression 8X(1−5X−7X²)/((1−7X)(1−6X−8X²)) on the right.",
+      "definitions": "PowerSeries.X represents the series variable. Lean multiplies the displayed numerator by the inverse of the product of the two denominator factors.",
+      "dependencies": "This clause uses the normalized series specification and inversion in PowerSeries ℚ. It concerns a formal series identity over the rationals.",
+      "hypotheses": "The series must have exactly the source coefficients. The denominator has constant coefficient one, which is a unit in the coefficient field.",
+      "nonvacuity": "The first conjunct supplies the series to which the equality applies. The unit denominator makes its right-hand side a formal power series.",
+      "quantifiers": "The second conjunct applies to every rational formal series satisfying IsSourceSeries. Its coefficients therefore cover all positive integer lengths.",
+      "scope_and_credit": "The statement gives the G.f. conjecture in Barker's dated FORMULA block at archived HTML line 236, for the octary count at the given offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula begins at n = 1 as specified by OFFSET (1,1). The least index is within the quantified range and has count eight in the source.",
+      "clause": "radical-formula",
+      "conclusion": "The right side consists of −272·7ⁿ and the two conjugate terms with 153 ± 37√17 and bases 3 ± √17, all divided by 34.",
+      "definitions": "The left side is the real cast of the literal count. Real.sqrt 17 denotes the nonnegative real square root used in all four occurrences.",
+      "dependencies": "This equality depends on the same literal count as the series, the natural-to-real cast, natural powers, Real.sqrt and real division.",
+      "hypotheses": "Positivity of the index is the sole index condition, and the coefficients, radical and powers on the right are evaluated in the real numbers.",
+      "nonvacuity": "The index n = 1 is available, and the right side is defined over the reals since the square root is defined and 34 is nonzero.",
+      "quantifiers": "The final conjunct quantifies over every natural n with 1 ≤ n, which is precisely the set of positive integer indices in the frozen statement.",
+      "scope_and_credit": "This is the separate radical-formula line at archived HTML line 238, credited to Colin Barker on 17 January 2019 and covering all source indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9111df42af90abfd5f98fb016723fb053732f6996b739bac519de42c8d2edecf",
+  "repository": "lean4human/L4H-20261210-101109-BCE2-BarkerA268943GeneratingFunctionAndRadicalFormula",
+  "reviewer_operation": "site-review-wb-s5m_d1cPH1sQz20H-Ukte7hs6Ng-FbuRrZVPok8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hardin's NAME and OFFSET determine the counted objects and positive indexing. The dated Barker block contains exactly the generating-function conjecture at archived HTML line 236 and the radical conjecture at line 238. The anchored clauses capture the literal count and its boundary conventions, the existence and equality of the normalized rational generating series, and the radical identity for every positive index. The empirical line above the block follows from the generating function by coefficient comparison in degrees at least four. CROSSREFS records A268944 as a separate alphabet-size table.",
+  "source_digest": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838",
+  "target_id": "proposition"
+}
