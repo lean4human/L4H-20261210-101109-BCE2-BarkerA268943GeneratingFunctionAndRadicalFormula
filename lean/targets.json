@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101109-BCE2-BarkerA268943GeneratingFunctionAndRadicalFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, take words $w=(w_1,\\ldots,w_n)$ over $\\{0,1,\\ldots,7\\}$. In increasing order of $i$, record one label $w_i$ for every $1\\le i<n$ with $w_i=w_{i+1}$. Write $a(n)$ for the number of words in which each label after the first is the previous label plus one modulo $8$.\n\nBarker conjectured the following two identities.\n\n1. The ordinary generating series satisfies\n   $$\n   F(X)=\\sum_{n\\ge 1}a(n)X^n=\\frac{8X(1-5X-7X^2)}{(1-7X)(1-6X-8X^2)}.\n   $$\n2. For every $n\\ge 1$,\n   $$\n   a(n)=\\frac{-272\\cdot 7^n+(153-37\\sqrt{17})(3-\\sqrt{17})^n+(3+\\sqrt{17})^n(153+37\\sqrt{17})}{34}.\n   $$",
+          "title": "Barker’s generating-function and radical-formula conjectures for OEIS A268943",
+          "value": "The two identities give an exact enumeration of words whose consecutive repetition labels advance cyclically. The ordinary generating function encodes every positive length and the radical formula evaluates the count directly."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，考虑字母表 $\\{0,1,\\ldots,7\\}$ 上的词 $w=(w_1,\\ldots,w_n)$。对每个满足 $1\\le i<n$ 且 $w_i=w_{i+1}$ 的位置，按 $i$ 递增的顺序记录一个标签 $w_i$。若标签序列中从第二项起每一项都等于前一项加 $1$ 再模 $8$，则称该词满足条件。记满足条件的词数为 $a(n)$。\n\nBarker 提出了以下两条恒等式猜想。\n\n1. 普通生成级数满足\n   $$\n   F(X)=\\sum_{n\\ge 1}a(n)X^n=\\frac{8X(1-5X-7X^2)}{(1-7X)(1-6X-8X^2)}.\n   $$\n2. 对每个 $n\\ge 1$，\n   $$\n   a(n)=\\frac{-272\\cdot 7^n+(153-37\\sqrt{17})(3-\\sqrt{17})^n+(3+\\sqrt{17})^n(153+37\\sqrt{17})}{34}.\n   $$",
+          "title": "Barker 关于 OEIS A268943 的生成函数与根式公式猜想",
+          "value": "两条恒等式精确计数连续重复标签按循环顺序递进的词。普通生成函数编码所有正长度的计数，根式公式则直接给出每个长度的计数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A268943, revision 8, FORMULA, the two lines headed “Conjectures from Colin Barker, Jan 17 2019”: “G.f.” and the formula for a(n) with sqrt(17). The word count and starting index are given by NAME and OFFSET (1,1).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored the sequence entry. Colin Barker supplied the two conjectured formulas on 17 January 2019. The TrureTuring contributors proved both formulas for the literal word count in D5.S1.Words.Patterns.BarkerCyclicRepetitionCounting.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "78e8eeada9c1f1795cee4e57d842a580580dc961",
+        "sha256": "b2436149813d6c43cbfd1761dffa0ecf37fe4941987651d98d7c6bcd60299838"
+      },
+      "state": "preparing",
+      "target_digest": "2c36293f462dd9434cd994cf631150f8dabe1338e0c4f312805d685f8d887437"
+    }
+  }
 }
